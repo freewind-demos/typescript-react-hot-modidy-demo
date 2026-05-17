@@ -52,9 +52,9 @@ type RuntimeSnapshot = {
 
 const ROOT_MODULE_PATH = '/src/root.jsx';
 const DEMO_MODULE_PATH = '/src/DemoCard.jsx';
-const PALETTE_MODULE_PATH = '/src/palette.js';
+const DATA_MODULE_PATH = '/src/data.js';
 
-const FILE_ORDER = [ROOT_MODULE_PATH, DEMO_MODULE_PATH, PALETTE_MODULE_PATH];
+const FILE_ORDER = [ROOT_MODULE_PATH, DEMO_MODULE_PATH, DATA_MODULE_PATH];
 
 const INITIAL_FILES: VirtualFiles = {
   [ROOT_MODULE_PATH]: `import React from 'react';
@@ -62,12 +62,7 @@ import DemoCard from './DemoCard.jsx';
 
 const PreviewRoot = () => {
   return (
-    <div
-      style={{
-        minHeight: '100%',
-        display: 'grid',
-      }}
-    >
+    <div style={{ padding: 16 }}>
       <DemoCard />
     </div>
   );
@@ -78,7 +73,7 @@ module.hot.accept('./DemoCard.jsx');
 export default PreviewRoot;
 `,
   [DEMO_MODULE_PATH]: `import React from 'react';
-import { palette, copy } from './palette.js';
+import { copy } from './data.js';
 
 const DemoCard = () => {
   const [count, setCount] = React.useState(0);
@@ -86,108 +81,27 @@ const DemoCard = () => {
   return (
     <section
       style={{
-        minHeight: '100%',
-        padding: 24,
-        borderRadius: 28,
-        background: palette.stage,
-        color: 'white',
-        boxShadow: '0 24px 80px rgba(15, 23, 42, 0.28)',
+        padding: 16,
+        border: '1px solid #d0d7de',
+        borderRadius: 8,
+        background: '#ffffff',
       }}
     >
-      <p style={{ margin: 0, color: palette.eyebrow, letterSpacing: '0.16em' }}>
-        virtual HMR boundary demo
-      </p>
-      <h2 style={{ margin: '12px 0 10px', fontSize: 34 }}>{copy.title}</h2>
-      <p style={{ margin: '0 0 18px', color: palette.muted, lineHeight: 1.7 }}>
-        {copy.desc}
-      </p>
-
-      <div
-        style={{
-          display: 'grid',
-          gap: 12,
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-        }}
-      >
-        <article
-          style={{
-            borderRadius: 20,
-            background: palette.card,
-            color: palette.ink,
-            padding: 18,
-          }}
-        >
-          <div style={{ fontSize: 12, textTransform: 'uppercase', opacity: 0.7 }}>
-            local state
-          </div>
-          <strong style={{ display: 'block', fontSize: 38, marginTop: 10 }}>
-            {count}
-          </strong>
-        </article>
-
-        <article
-          style={{
-            borderRadius: 20,
-            background: 'rgba(255,255,255,0.08)',
-            border: '1px solid rgba(255,255,255,0.12)',
-            padding: 18,
-          }}
-        >
-          <div style={{ fontSize: 12, textTransform: 'uppercase', opacity: 0.7 }}>
-            action
-          </div>
-          <button
-            onClick={() => setCount((value) => value + 1)}
-            style={{
-              marginTop: 14,
-              border: 0,
-              borderRadius: 999,
-              padding: '12px 18px',
-              fontSize: 16,
-              fontWeight: 700,
-              cursor: 'pointer',
-              background: palette.accent,
-              color: '#102a43',
-            }}
-          >
-            {copy.cta}
-          </button>
-        </article>
-      </div>
-
-      <ul style={{ margin: '18px 0 0', paddingLeft: 18, color: palette.list }}>
-        {copy.bullets.map((item) => (
-          <li key={item} style={{ marginTop: 8 }}>
-            {item}
-          </li>
-        ))}
-      </ul>
+      <h3 style={{ margin: '0 0 8px' }}>{copy.title}</h3>
+      <p style={{ margin: '0 0 12px', color: '#59636e' }}>{copy.desc}</p>
+      <button onClick={() => setCount((value) => value + 1)}>{copy.cta}</button>
+      <div style={{ marginTop: 12 }}>count: {count}</div>
     </section>
   );
 };
 
 export default DemoCard;
 `,
-  [PALETTE_MODULE_PATH]: `export const palette = {
-  ink: '#102a43',
-  card: '#f0f4f8',
-  accent: '#ef8354',
-  eyebrow: '#d9e2ec',
-  muted: '#bcccdc',
-  list: '#f9c6b3',
-  stage:
-    'linear-gradient(145deg, rgba(16,42,67,0.96), rgba(30,64,92,0.86))',
-};
-
+  [DATA_MODULE_PATH]: `
 export const copy = {
-  title: 'Hot Modify',
-  desc: '改左侧虚拟文件，右侧模块图会算出影响范围，然后重编译受影响模块。',
+  title: 'Simple Demo',
+  desc: '改左侧虚拟文件，右侧会重新执行受影响模块。',
   cta: 'count + 1',
-  bullets: [
-    '先扫描 import / accept',
-    '再找失效链与边界',
-    '最后重跑受影响模块',
-  ],
 };
 `,
 };
@@ -338,7 +252,7 @@ const createGraph = (files: VirtualFiles) => {
 const createBootPlan = (): HmrPlan => ({
   boundary: ROOT_MODULE_PATH,
   chain: [ROOT_MODULE_PATH],
-  invalidated: [ROOT_MODULE_PATH, DEMO_MODULE_PATH, PALETTE_MODULE_PATH],
+  invalidated: [ROOT_MODULE_PATH, DEMO_MODULE_PATH, DATA_MODULE_PATH],
   mode: 'boot',
 });
 

@@ -74,7 +74,7 @@ button {
 
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(420px, 0.9fr);
+  grid-template-columns: 500px minmax(0, 1fr);
   gap: 12px;
 }
 
