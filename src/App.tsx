@@ -633,44 +633,25 @@ const App = () => {
 
   return (
     <main className="shell">
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">virtual file / module graph / fake HMR runtime</p>
-          <h1>Hot Modify, But Explainable</h1>
-          <p>
-            左边不是磁盘文件，是内存里的假文件。每次输入变化，runtime 会重新扫描
-            `import` / `module.hot.accept`，算出失效链，再只重跑受影响模块。
-          </p>
+      <header className="topbar">
+        <div className="topbar-left">
+          <strong>virtual-hmr-demo</strong>
+          <span>{selectedPath}</span>
         </div>
-
-        <div className="hero-grid">
-          <article>
-            <span>file</span>
-            <strong>{selectedPath}</strong>
-          </article>
-          <article>
-            <span>mode</span>
-            <strong>{getModeLabel(snapshot.plan.mode)}</strong>
-          </article>
-          <article>
-            <span>last ok</span>
-            <strong>{snapshot.updatedAt ?? '--:--:--'}</strong>
-          </article>
-          <article>
-            <span>active size</span>
-            <strong>
-              {lineCount}L / {charCount}C
-            </strong>
-          </article>
+        <div className="topbar-right">
+          <span>{getModeLabel(snapshot.plan.mode)}</span>
+          <span>{lineCount}L</span>
+          <span>{charCount}C</span>
+          <span>{snapshot.updatedAt ?? '--:--:--'}</span>
         </div>
-      </section>
+      </header>
 
       <section className="workspace">
         <article className="panel">
           <div className="panel-head">
             <div>
-              <p className="panel-kicker">virtual files</p>
-              <h2>Textarea = 假文件</h2>
+              <p className="panel-kicker">editor</p>
+              <h2>{selectedPath}</h2>
             </div>
             <span className="status-chip status-live">editable</span>
           </div>
@@ -709,7 +690,7 @@ const App = () => {
             <div className="panel-head">
               <div>
                 <p className="panel-kicker">preview</p>
-                <h2>Root Render Output</h2>
+                <h2>root render</h2>
               </div>
               <span
                 className={
@@ -739,39 +720,28 @@ const App = () => {
             </div>
           </article>
 
-          <article className="panel explain-panel">
+          <article className="panel">
             <div className="panel-head">
               <div>
-                <p className="panel-kicker">how it works</p>
-                <h2>4 Steps</h2>
+                <p className="panel-kicker">flow</p>
+                <h2>runtime path</h2>
               </div>
             </div>
 
-            <div className="step-grid">
-              <div>
-                <strong>1. Edit</strong>
-                <p>改 `textarea`，等价“虚拟文件内容变了”。</p>
-              </div>
-              <div>
-                <strong>2. Scan</strong>
-                <p>正则扫 `import` 与 `module.hot.accept`，重建模块图。</p>
-              </div>
-              <div>
-                <strong>3. Invalidate</strong>
-                <p>从变更模块向上找 importer；命中 accept 边界就停。</p>
-              </div>
-              <div>
-                <strong>4. Re-exec</strong>
-                <p>只重跑失效模块；未失效模块走 cache 复用。</p>
-              </div>
-            </div>
+            <pre className="inline-note">
+              edit textarea
+              {'\n'}scan import / module.hot.accept
+              {'\n'}find invalidated chain
+              {'\n'}hit boundary ? hot accept : full reload
+              {'\n'}reuse clean cache, re-exec dirty modules
+            </pre>
           </article>
 
           <article className="panel">
             <div className="panel-head">
               <div>
                 <p className="panel-kicker">dependency graph</p>
-                <h2>Module Topology</h2>
+                <h2>module graph</h2>
               </div>
             </div>
 
@@ -805,7 +775,7 @@ const App = () => {
             <div className="panel-head">
               <div>
                 <p className="panel-kicker">event log</p>
-                <h2>Propagation Trace</h2>
+                <h2>propagation trace</h2>
               </div>
             </div>
 
@@ -832,7 +802,7 @@ const App = () => {
             <div className="panel-head">
               <div>
                 <p className="panel-kicker">compiled output</p>
-                <h2>{selectedPath}</h2>
+                <h2>compiled {selectedPath}</h2>
               </div>
             </div>
 
